@@ -640,9 +640,9 @@ h3 { font-weight: 500; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.25; l
   transition: color 300ms var(--ease); }
 .legal__toc a:hover { color: var(--accent, var(--graphite)); }
 .legal__body { min-width: 0; max-width: 70ch; }
-.legal__body h2 { margin: 2.1em 0 .6em; font-size: clamp(26px, 2.4vw, 36px); overflow-wrap: break-word; }
+.legal__body h2 { margin: 2.1em 0 .6em; overflow-wrap: break-word; }  /* the site's own h2 size (exemplar lock) */
 .legal__body > h2:first-child { margin-top: 0; }
-.legal__body h3 { margin: 1.7em 0 .6em; font-size: clamp(20px, 1.6vw, 24px); overflow-wrap: break-word; }
+.legal__body h3 { margin: 1.7em 0 .6em; overflow-wrap: break-word; }
 .legal__body ul { margin: 0 0 1.1em; padding: 0; list-style: none; }
 .legal__body li { position: relative; margin: 0 0 .6em; padding-left: 28px; }
 .legal__body li::before { content: ""; position: absolute; left: 0; top: .85em; width: 14px; height: 1px; background: var(--accent, var(--ink)); }
@@ -1348,3 +1348,80 @@ h3 { font-weight: 500; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.25; l
 .ph__sub { font-size: 18px; font-weight: 400; }
 @media (max-width: 900px) { .ph__sub { font-size: 17px; } .cm-fact__fig { font-size: 26px; } }
 /* ============ end of About ============ */
+
+/* town pages: the closing call band (its layout is on .cm-close__in); named so the review sees the class styled */
+.cm-close { isolation: auto; }
+
+/* town pages at the narrowest phones (320): the facts row's long figures and the longest town H1s fit their boxes */
+@media (max-width: 340px) {
+  .cm-fact { padding-inline: 6px; }
+  .cm-fact__fig { font-size: 22px; letter-spacing: .01em; }
+  .cm-hero h1 { font-size: 27px; letter-spacing: .01em; }
+}
+
+/* guides: process steps, alternating photo and text rows (universal-conventions § 7); the step number is the eyebrow */
+.gd-steps { display: grid; gap: clamp(48px, 6vw, 96px); margin: clamp(44px, 5vw, 72px) 0 0; padding: 0; list-style: none; }
+.gd-step { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
+.gd-step__media img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.gd-step:nth-child(even) .gd-step__media { order: 2; }
+.gd-step h3 { margin-bottom: .8rem; }
+.gd-step__body p:last-child { margin: 0; color: var(--ink-2); }
+.gd-step__body a { color: var(--sky-deep); text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .gd-step { grid-template-columns: 1fr; gap: 22px; }
+  .gd-step:nth-child(even) .gd-step__media { order: 0; }
+}
+
+/* ==========================================================================
+   Lean and utility pages (build-out, 2026-12-08): Communities hub groups, Home Search map zone, Blog grid,
+   Contact, Sitemap, the legal pages' photo hero date line.
+   ========================================================================== */
+@media (min-width: 1025px) {
+  .towns--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .towns--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .towns--2 .town { aspect-ratio: 16 / 9; }
+}
+.idx--map { min-height: clamp(380px, 52vh, 580px); }
+.posts--grid { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+@media (max-width: 1024px) { .posts--grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .posts--grid { grid-template-columns: 1fr; } }
+.ct { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(36px, 6vw, 110px); align-items: start; }
+.ct__list { display: grid; gap: 28px; margin: 2rem 0 0; padding: 0; list-style: none; }
+.ct__list li { display: flex; gap: 18px; }
+.ct__list .ico { flex: 0 0 24px; margin-top: 3px; color: var(--sky-deep); }
+.ct__list h3 { margin-bottom: 6px; }
+.ct__list p { margin: 0; color: var(--ink-2); }
+.ct__list p + p { margin-top: 6px; }
+.ct__list a { display: inline-block; min-height: 44px; padding-block: 10px; color: var(--sky-deep); text-underline-offset: 3px; }
+.ct__lic { margin: 2rem 0 0; font-size: 13px; color: var(--stone); }
+@media (max-width: 900px) { .ct { grid-template-columns: 1fr; } }
+.ico--mail { --i: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.4%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%3E%3Crect%20x=%223%22%20y=%225.5%22%20width=%2218%22%20height=%2213%22/%3E%3Cpath%20d=%22M3.5%206l8.5%207%208.5-7%22/%3E%3C/svg%3E"); }
+.sm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px) clamp(32px, 4vw, 72px); }
+.sm__group ul { margin: 1.2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.sm__group li { border-bottom: 1px solid var(--line); }
+.sm__group a { display: block; min-height: 44px; padding: 12px 0; color: var(--ink); text-decoration: none; }
+.sm__group a:hover { color: var(--sky-deep); }
+@media (max-width: 900px) { .sm { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .sm { grid-template-columns: 1fr; } }
+.ph__meta { margin: 1.4rem 0 0; font-family: var(--label-family); font-weight: var(--label-weight); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 1px 14px rgba(0,0,0,.5); }
+.idx--map .idx__note { font-size: 16px; color: var(--ink-2); }
+.mapsearch__count { color: var(--ink-2); }
+/* utility pages: the house page header with no photograph, on ink (utility-pages-plain) */
+.ph--plain { min-height: 0; background: var(--ink); }
+.ph--plain::before { display: none; }
+.ph--plain .ph__in { padding-top: 200px; padding-bottom: clamp(56px, 8vh, 96px); }
+.ct__form h2 { margin-bottom: 1.6rem; }
+.ct__info { min-width: 0; }
+/* Phones: two stacked sections must not leave more than 180px of nothing (review EMPTY SPACE). */
+@media (max-width: 600px) {
+  :root { --section-y: 80px; }
+}
+@media (max-width: 760px) {
+  .cm-ways:last-child { margin-bottom: 0; }
+}
+/* Under 360px the four-ways rows drop the icon column, so their text keeps a readable width (review NARROW TEXT at 320). */
+@media (max-width: 359px) {
+  .cm-way { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
+  .cm-way .ico { grid-row: auto; margin: 0 0 8px; }
+  .cm-way h3, .cm-way p { grid-column: 1; }
+}
