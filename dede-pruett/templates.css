@@ -1,0 +1,197 @@
+/* From the Optimus page templates (packs/real-estate/templates), the grey-only parts left out. Rewritten on every build. */
+/* ==========================================================================
+   templates.css: the structure of the blocks house.css does not carry yet (extra_blocks.py).
+   Loaded before the client's styles.css in brand mode, so a client's own rules for the same classes win
+   (the standard site already styles hero, meet, life, guides, types, worth, voices and closing).
+   Colours and fonts come only from the house tokens (--ink, --mist, --paper, --display, --body...).
+   House rules built in: cards float apart with gaps and a soft shadow, never joined strips; no accent line
+   on a box edge; no pills; text over a photo sits on a bottom-up shade.
+   ========================================================================== */
+.h2 { margin: 0 0 .5em; }
+.headB { max-width: 780px; margin: 0 0 clamp(28px, 3vw, 48px); }
+.more { margin-top: 32px; }
+.btn--line { background: transparent; color: var(--ink); border: 1px solid currentColor; }
+
+/* home hero, full screen */
+.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
+.hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 60%); }
+.hero__in { position: relative; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter) clamp(56px, 8vw, 110px); }
+.hero__in h1 { color: #fff; max-width: 16ch; }
+.hero__sub { max-width: 52ch; font-size: 1.15rem; }
+
+/* stats band at the fold */
+.creds__wrap { background: var(--mist); }
+.creds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 0 auto; padding-block: 28px; }
+.creds dt { font-family: var(--display); font-size: 1.6rem; color: var(--ink); }
+.creds dd { margin: 0; font-size: .9rem; }
+
+/* meet the agent */
+.meet { padding-block: var(--section-y); }
+.meet__in { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.meet__photo { width: 100%; max-height: 640px; object-fit: cover; }
+
+/* life here, guides, home types */
+.life { padding-block: var(--section-y); background: var(--mist); }
+.life__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.place { position: relative; background: var(--paper); box-shadow: 0 6px 24px rgba(0,0,0,.07); }
+.place img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.place h3, .place p { padding-inline: 22px; }
+.place h3 { margin-top: 18px; }
+.place__go { padding-bottom: 20px; font-weight: 600; }
+.guides { padding-block: var(--section-y); }
+.guides__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: var(--wrap); margin: 0 auto; padding-inline: var(--gutter); }
+.guide { position: relative; min-height: 420px; display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
+.guide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.guide__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,0) 65%); }
+.guide__body { position: relative; padding: 24px; }
+.guide__body h3 { color: #fff; }
+.guide__kind { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+.types { padding-block: var(--section-y); background: var(--ink); color: #fff; }
+.types h2, .types h3 { color: #fff; }
+.types__in { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; }
+.types__list { display: grid; gap: 18px; }
+.type { position: relative; padding: 22px 24px; background: rgba(255,255,255,.06); }
+.type__go { font-weight: 600; }
+
+/* home value band, reviews, closing */
+.worth { display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: var(--mist); }
+.worth__copy { padding: clamp(40px, 6vw, 96px); }
+.worth__photo { width: 100%; height: 100%; min-height: 420px; object-fit: cover; }
+.voices { padding-block: var(--section-y); text-align: center; }
+.voices .headB { margin-inline: auto; }
+.voices__q { max-width: 900px; margin: 0 auto; font-family: var(--display); font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.45; }
+.voices__by cite { font-style: normal; font-weight: 600; margin-right: 10px; }
+.closing { padding-block: var(--section-y); background: var(--ink); color: #fff; text-align: center; }
+.closing h2 { color: #fff; }
+.closing .acts { justify-content: center; align-items: center; }
+.closing__tel { color: #fff; font-size: 1.2rem; }
+
+/* review cards */
+/* The template blocks' own lists carry no bullets in any client's stylesheet (house.css resets every ul; a client's
+   styles.css may not, 2026-12-04 Katie Sherman proof). */
+.revs, .chiprow, .csplit__list, .people, .posts, .types__list, .tl, .cards, .smap ul { list-style: none; margin: 0; padding: 0; }
+.calc__rows { margin: 0; }
+.revs { display: grid; gap: 24px; }
+.revs--3 { grid-template-columns: repeat(3, 1fr); }
+.rev { padding: 28px; background: var(--paper); box-shadow: 0 6px 24px rgba(0,0,0,.07); }
+.rev blockquote { margin: 0 0 14px; }
+.rev__kind { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--stone); }
+.rev__by cite { font-style: normal; font-weight: 600; margin-right: 8px; }
+
+/* stat chips, tables, cards */
+/* Even chips (Curtis, 2026-12-03: "cards or chips need to be better balanced"): every chip in a row the same width,
+   the row the width of the page, so a short label never leaves a lopsided row. */
+.chiprow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; }
+.chiprow li { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 22px 24px; background: var(--paper); box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+.chiprow strong { font-family: var(--display); font-size: 1.4rem; color: var(--ink); }
+.chiprow span { font-size: .85rem; }
+.tbl { overflow-x: auto; }
+.tbl table { width: 100%; border-collapse: collapse; }
+.tbl caption { text-align: left; font-size: .85rem; color: var(--stone); padding-bottom: 8px; }
+.tbl th, .tbl td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.tbl th { font-family: var(--label-family); font-weight: var(--label-weight); }
+.cards { display: grid; gap: 24px; }
+.cards--2 { grid-template-columns: repeat(2, 1fr); }
+.cards--3 { grid-template-columns: repeat(3, 1fr); }
+.cards--4 { grid-template-columns: repeat(4, 1fr); }
+.card { position: relative; padding: 28px; background: var(--paper); box-shadow: 0 6px 24px rgba(0,0,0,.07); }
+.card .ico { width: 30px; height: 30px; color: var(--ink); margin-bottom: 10px; }
+
+/* jump bar, pros and cons, timeline */
+.jump ul { display: flex; gap: 8px 28px; flex-wrap: wrap; }
+.jump a { font-family: var(--label-family); font-weight: var(--label-weight); text-decoration: none; }
+.jump a:hover { text-decoration: underline; }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pc__col { padding: 28px; background: var(--paper); box-shadow: 0 6px 24px rgba(0,0,0,.07); }
+.pc__col li { padding: 6px 0; }
+.tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; counter-reset: none; }
+.tl li { display: grid; grid-template-columns: 180px 1fr; column-gap: 28px; padding: 20px 24px; background: var(--paper); box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+.tl li > *:not(.tl__when) { grid-column: 2; }
+.tl__when { grid-row: span 2; font-family: var(--display); font-size: 1.15rem; color: var(--ink); margin: 0; }
+.tl h3 { margin: 0 0 4px; }
+
+/* agent card, people, posts */
+.agent { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: center; margin-top: 40px; }
+.agent__photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.person { position: relative; }
+.person img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 14px; }
+.person__role { font-size: .85rem; color: var(--stone); }
+.posts { display: grid; gap: 28px; }
+.posts--3 { grid-template-columns: repeat(3, 1fr); }
+.post { position: relative; }
+.post img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 14px; }
+.post__cat { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--stone); margin: 0 0 4px; }
+
+/* contact, sitemap, post byline */
+.csplit { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(32px, 5vw, 72px); }
+.csplit__list li { display: flex; gap: 12px; align-items: center; padding: 8px 0; }
+.csplit__list .ico { width: 22px; height: 22px; flex: none; }
+.smap { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+.smap h2 { font-size: 1.2rem; }
+.smap li { padding: 4px 0; }
+.byline { display: flex; gap: 18px; align-items: center; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.byline img { width: 72px; height: 90px; object-fit: cover; }
+
+@media (max-width: 1000px) {
+  .guides__grid, .cards--4 { grid-template-columns: repeat(2, 1fr); }
+  .revs--3, .posts--3, .people, .life__grid, .cards--3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .meet__in, .types__in, .worth, .csplit, .pc, .agent, .ftr__grid { grid-template-columns: 1fr; }
+  .guides__grid, .cards--2, .cards--3, .cards--4, .revs--3, .posts--3, .people, .life__grid { grid-template-columns: 1fr; }
+  .creds { grid-template-columns: repeat(2, 1fr); }
+  .creds > div { min-width: 0; }
+  .creds dt { font-size: 1.25rem; }   /* a long word (Designation) overflowed the half-width cell on a phone */
+  .tl li { grid-template-columns: 1fr; }
+  .tl li > *:not(.tl__when) { grid-column: 1; }
+  .tl__when { grid-row: auto; }
+  .agent { grid-template-columns: 1fr; }
+  .agent__photo { max-width: 260px; }
+  .guide { min-height: 320px; }
+}
+
+/* Numbers across the page (extra_blocks.stat_band): large figures side by side, a thin rule between them. */
+.band { padding-block: clamp(64px, 7vw, 104px); text-align: center; background: var(--mist); }
+.band__h { max-width: 780px; margin: 0 auto; }
+.band__g { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: clamp(40px, 5vw, 64px) 0 0; }
+.band__g > div { padding: 6px 24px; border-left: 1px solid var(--line); min-width: 0; }
+.band__g > div:first-child { border-left: 0; }
+.band__g dt { font-family: var(--display); font-weight: 300; font-size: clamp(2.4rem, 4.4vw, 3.6rem); line-height: 1.05; color: var(--ink); }
+.band__g dd { margin: 12px 0 0; font-size: .95rem; color: var(--stone); }
+.band__src { margin: 36px 0 0; font-size: .85rem; color: var(--stone); }
+
+/* The mortgage calculator, open on the page (extra_blocks.calculator). */
+.calc__in { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.calc__form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin-top: 28px; }
+.calc__f { margin: 0; }
+.calc__f label { display: grid; gap: 6px; font-size: .85rem; color: var(--stone); }
+.calc__f input { width: 100%; padding: 12px 14px; border: 1px solid var(--line); background: var(--paper); font: inherit; font-size: 1rem; color: var(--ink); }
+.calc__out { padding: clamp(28px, 3vw, 40px); background: var(--mist); }
+.calc__label { margin: 0; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--stone); }
+.calc__total { margin: 6px 0 20px; font-family: var(--display); font-size: clamp(2.4rem, 4vw, 3.2rem); line-height: 1.05; color: var(--ink); }
+.calc__rows { margin: 0; }
+.calc__rows > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.calc__rows dd { margin: 0; }
+.calc__note { margin: 16px 0 0; font-size: .85rem; color: var(--stone); }
+
+/* The agent's proof as a row under a section's own heading (no second H2). */
+.agent--row { grid-template-columns: 140px 1fr; gap: 28px; margin-top: 40px; padding: 24px; background: var(--paper); box-shadow: 0 6px 24px rgba(0,0,0,.07); }
+.agent--row .agent__photo { aspect-ratio: 1 / 1; }
+.agent--row .acts { margin-top: 12px; }
+
+/* The three-town call under a page (Curtis, 2026-12-04: "shrink the cards a little bit ... more square. And let's
+   add a button"): square tiles, then View All Communities. The communities hub and the home page keep their tall tiles. */
+.tiles--sq .tile { min-height: 0; aspect-ratio: 1 / 1; }
+.tiles--sq .tile__body { padding: clamp(20px, 2vw, 32px); }
+
+@media (max-width: 700px) {
+  .chiprow { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .band__g { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .band__g > div { border-left: 0; border-top: 1px solid var(--line); padding: 26px 0 0; }
+  .band__g > div:first-child { border-top: 0; padding-top: 0; }
+  .calc__in, .calc__form { grid-template-columns: 1fr; }
+  .agent--row { grid-template-columns: 96px 1fr; padding: 18px; gap: 18px; }
+  .tiles--sq .tile { aspect-ratio: 4 / 3; }
+}
