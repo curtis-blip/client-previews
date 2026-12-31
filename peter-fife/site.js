@@ -66,20 +66,26 @@ all('.previewform').forEach(f=>{
 
 
 if($('#readquery')){
- const entries=all('#posts li'),more=$('#moreposts'),input=$('#readquery');
- let count=7;
+ const entries=all('#posts li'),more=$('#moreposts'),input=$('#readquery'),tabs=all('.post-book .filters-row button')
+ let count=7,category='All'
  function refreshArchive(){
-  const q=input.value.toLowerCase().trim();
-  const relevant=entries.filter(n=>n.textContent.toLowerCase().includes(q));
-  entries.forEach(n=>n.hidden=true);
-  relevant.slice(0,count).forEach(n=>n.hidden=false);
-  more.hidden=count>=relevant.length;
-  $('#readcount').textContent=relevant.length?'Showing '+Math.min(count,relevant.length)+' of '+relevant.length+' articles':'No matching articles. Try another place or topic.';
+  const q=input.value.toLowerCase().trim()
+  const relevant=entries.filter(n=>(category==='All'||n.querySelector('.pc__cat').textContent===category)&&n.textContent.toLowerCase().includes(q))
+  entries.forEach(n=>{n.hidden=true;n.querySelector('article').classList.remove('pc--lead')})
+  relevant.slice(0,count).forEach((n,i)=>{n.hidden=false;if(!i)n.querySelector('article').classList.add('pc--lead')})
+  more.hidden=count>=relevant.length
+  $('#readcount').textContent=relevant.length?'Showing '+Math.min(count,relevant.length)+' of '+relevant.length+' '+(relevant.length===1?'article':'articles'):'No matches. Choose another topic or search term.'
  }
- more.onclick=()=>{count+=7; refreshArchive()};
- input.oninput=()=>{count=7;refreshArchive()};refreshArchive();
+ tabs.forEach(b=>b.onclick=()=>{category=b.value;tabs.forEach(el=>el.setAttribute('aria-pressed',String(b===el)));count=7;refreshArchive()})
+ more.onclick=()=>{count+=6;refreshArchive()}
+ input.oninput=()=>{count=7;refreshArchive()};refreshArchive()
+ const recoverArticle=()=>{
+  if(['#choose','#views'].includes(location.hash)&&$(location.hash).hidden){
+   input.value='';tabs[0].click();$(location.hash).scrollIntoView()
+  }
+ }
+ window.addEventListener('hashchange',recoverArticle);recoverArticle()
 }
-
 const directoryButtons=all('#nav .menu-family button');
 directoryButtons.forEach(b=>b.addEventListener('click',()=>{
  const show=b.getAttribute('aria-expanded')!=='true';
@@ -87,6 +93,39 @@ directoryButtons.forEach(b=>b.addEventListener('click',()=>{
  if(show&&b.getBoundingClientRect().y>innerHeight/2)b.closest('.nav-pane').scrollTop=b.offsetTop-70;
 }));
 $('#nav').addEventListener('close',()=>{directoryButtons.forEach(b=>b.setAttribute('aria-expanded','false'));$('#nav .nav-pane').scrollTop=0;});
+
+
+if($('#saletown')){
+ const city=$('#saletown'),cards=all('.sale-record'),more=$('#moresales')
+ let limit=9
+ const update=()=>{
+  const matching=cards.filter(a=>!city.value||a.querySelector('.sale-city').textContent===city.value)
+  cards.forEach(c=>c.hidden=true)
+  matching.slice(0,limit).forEach(c=>c.hidden=false)
+  $('#salecount').textContent='Showing '+Math.min(limit,matching.length)+' of '+matching.length+' selected sales'
+  more.hidden=limit>=matching.length
+ }
+ more.onclick=()=>{limit+=9;update()}
+ city.onchange=()=>{limit=9;update()}
+ update()
+}
+
+
+all('.client-note').forEach(box=>{
+ const slides=[...box.querySelectorAll('blockquote')],counter=box.querySelector('.voice-controls>p')
+ let position=0
+ box.querySelectorAll('.voice-controls button').forEach((b,i)=>b.onclick=()=>{
+  position=(position+(i?1:-1)+slides.length)%slides.length
+  slides.forEach((el,j)=>el.hidden=j!==position)
+  counter.textContent=(position+1)+' / '+slides.length
+ })
+})
+const filters=all('.client-archive .filters-row button')
+filters.forEach(btn=>btn.onclick=()=>{
+ filters.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)))
+ all('.account').forEach(el=>el.hidden=btn.value!=='all'&&!el.classList.contains('both')&&!el.classList.contains(btn.value))
+})
+if(location.hash==='#sellers'&&$('#sellers'))$('#sellers').click()
 
 
 if($('.agp-hs2-page')){
