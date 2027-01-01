@@ -599,20 +599,30 @@ main h1{text-transform:uppercase}
 
 /* Peter's place and guide pages */
 .interior .district{padding-top:clamp(50px,6vw,132px)}
-.district .wrap{display:grid;grid-template-columns:1fr 1.18fr;align-items:center;column-gap:7%}
-.district-copy{padding-bottom:48px}
+/* B. Both sections share one width, and the facts follow the taller of the two columns. */
+.district .wrap{display:grid;grid-template-columns:1fr 1.18fr;grid-template-rows:minmax(clamp(340px,28vw,580px),auto);align-items:center;column-gap:7%}
+.district-copy{min-width:0}
 .district-copy h2{font-size:clamp(42px,4vw,79px);max-width:16ch;margin:20px 0 24px}
 .district-copy h2+p{max-width:54ch;line-height:1.78}
-.district-view{position:relative}
-.district-view img{width:100%;height:clamp(350px,29vw,591px);object-fit:cover}
+.district-view{position:relative;align-self:stretch}
+.district-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left bottom}
 .view-credit{position:absolute;top:0;right:0;background:#092338dc;color:white;font:450 12px/1.6 var(--base);padding:6px 13px;max-width:100%}
-.interior .landmarks{margin-top:-44px;z-index:1;position:relative}
-.landmarks .wrap{display:grid;grid-template-columns:1fr 4fr;align-items:center;background:var(--ink);color:white;margin-left:max(var(--gutter),calc(50% - 905px));width:78%;max-width:1610px;padding:clamp(33px,3vw,60px) 3.4%}
-.landmarks h2{font-size:clamp(25px,2.4vw,46px);font-weight:400;letter-spacing:-.025em;padding-right:10px}
-.landmarks dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr)}
-.landmarks dl>div{padding:0 0 0 12%;border-left:1px solid #ffffff4f}
-.landmarks dt{color:#c5dae8;font:600 12px/1.5 var(--base);letter-spacing:.14em;text-transform:uppercase}
-.landmarks dd{font:400 clamp(20px,1.79vw,36px)/1.16 var(--display);letter-spacing:-.027em;margin:10px 0 0}
+.landmarks{--fact-size:clamp(60px,5.3vw,108px);padding-top:clamp(30px,2.9vw,66px)}
+.landmarks .wrap{position:relative;border-block:1px solid #c9d5db;padding:clamp(25px,2.4vw,52px) 1%}
+.landmarks h2{position:absolute;clip-path:inset(50%);white-space:nowrap;font-size:20px;margin:0}
+.landmarks dl,.landmarks dd{margin:0}
+.landmarks dl{display:flex;justify-content:space-between;gap:2vw}
+.landmarks dl>div{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:calc(.77 * var(--fact-size));padding-left:calc(var(--fact-size) + clamp(14px,1.4vw,32px));min-width:0}
+.landmarks dt{font:650 12px/1.4 var(--base);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.landmarks dd{font:410 clamp(22px,1.82vw,37px)/1.13 var(--display);letter-spacing:-.028em;margin-top:8px;text-wrap:balance}
+.landmarks dt img{position:absolute;left:0;top:50%;transform:translateY(-50%);height:auto;width:var(--fact-size);object-fit:contain}
+@media(max-width:1110px){
+.landmarks{--fact-size:52px}.landmarks dl{gap:1.4vw}.landmarks dd{font-size:21px}.landmarks dt{letter-spacing:.105em}
+}
+@media(min-width:741px) and (max-width:980px){
+.landmarks dl>div{padding:0;align-items:center;flex:1;text-align:center;justify-content:start}
+.landmarks dt img{position:static;transform:none;margin:0 auto 12px}
+}
 .interior .townlist{background:white;padding-top:clamp(60px,6vw,132px)}
 .interior .townlist~.section.soft{background:white}
 .interior .townlist~.section.soft .wrap{padding-top:var(--measure)}
@@ -652,26 +662,23 @@ main h1{text-transform:uppercase}
 #salecount{font-size:15px}
 .sale-record[hidden],#moresales[hidden],#moreposts[hidden],#posts li[hidden]{display:none}
 @media(max-width:990px){
-.district .wrap{grid-template-columns:1fr 1fr;gap:5%}
-.district-copy{padding-bottom:60px}.district-copy h2{font-size:36px}
-.district-view img{min-height:425px}
-.landmarks .wrap{width:calc(100% - 2 * var(--gutter));margin-inline:auto;grid-template-columns:1fr 5fr}
-.landmarks dl>div{padding-inline:8% 4%}
-.landmarks dt{letter-spacing:.08em}
+.district .wrap{grid-template-columns:1fr 1fr;column-gap:5%}
+.district-copy h2{font-size:36px}
 .sale-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 3vw}
 .seller-net .wrap{grid-template-columns:40% 60%}
 }
 @media(max-width:740px){
-.district .wrap,.landmarks .wrap,.seller-net .wrap,.sale-grid{grid-template-columns:1fr}
-.district .wrap{gap:25px}.district-copy{padding:0}.district-copy h2{font-size:41px;margin:14px 0 18px}
-.district-view img{min-height:0;height:265px}
+.seller-net .wrap,.sale-grid{grid-template-columns:1fr}
+.district .wrap{display:flex;flex-direction:column;align-items:stretch;gap:24px}.district-copy h2{font-size:41px;margin:14px 0 18px}
+.district-view img{position:static;height:auto;aspect-ratio:1.46/1;max-height:370px}
 .district-view .view-credit{bottom:auto;top:0;font-size:12px}
-.landmarks .wrap{padding:25px 6%;width:calc(100% - var(--gutter)*3);gap:16px}
-.landmarks dl{grid-template-columns:1fr}
-.landmarks dl>div{display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-top:1px solid #ffffff4a;padding:15px 0}
-.landmarks dt{max-width:42%;font-size:12px}
-.landmarks dd{text-align:right;margin:0;font-size:20px}
-.landmarks dl>div:last-child{padding-bottom:0}
+.landmarks{--fact-size:53px;padding-top:4px}
+.landmarks .wrap{padding:0;border-top:none}
+.landmarks dl{display:block}
+.landmarks dl>div{gap:4px;min-height:76px;padding:13px 0 13px 72px;align-items:flex-start}
+.landmarks dl>div+div{border-top:1px solid #d2dce2}
+.landmarks dt{letter-spacing:.12em}
+.landmarks dd{font-size:22px;margin:0;text-align:left}
 .seller-net .wrap>div:first-child{height:265px}
 .net-details{padding:30px 22px;margin:-40px 0 0 5%}
 .net-details dl>div{display:block}.net-details dd{margin-top:7px}
@@ -857,5 +864,11 @@ main h1{text-transform:uppercase}
 .guide-resources .resource-entry h3+p,.guide-resources .resource-entry .action{grid-column:1/-1}
 .guide-resources .resource-entry h3+p{margin:12px 0 3px}
 .guide-resources .resource-entry .action{margin:0}
+}
+
+@media(max-width:368px){
+.landmarks{--fact-size:45px}
+.landmarks dl>div{padding-left:59px}
+.landmarks dd{font-size:20px}
 }
 
